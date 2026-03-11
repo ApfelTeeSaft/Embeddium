@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- ═══ FILTER DEFINITIONS ═══ -->
+  <ItemGroup>
+    <Filter Include="Assets">
+      <UniqueIdentifier>{11111111-0001-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Backend">
+      <UniqueIdentifier>{11111111-0002-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core">
+      <UniqueIdentifier>{11111111-0003-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Hooks">
+      <UniqueIdentifier>{11111111-0004-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="HTTP">
+      <UniqueIdentifier>{11111111-0005-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Network">
+      <UniqueIdentifier>{11111111-0006-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Routing">
+      <UniqueIdentifier>{11111111-0007-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities">
+      <UniqueIdentifier>{11111111-0008-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="XMPP">
+      <UniqueIdentifier>{11111111-0009-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor">
+      <UniqueIdentifier>{11111111-000A-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\boost">
+      <UniqueIdentifier>{11111111-000F-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\cURL">
+      <UniqueIdentifier>{11111111-000B-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\MinHook">
+      <UniqueIdentifier>{11111111-000C-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\nlohmann">
+      <UniqueIdentifier>{11111111-000D-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\pugixml">
+      <UniqueIdentifier>{11111111-000E-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <!-- ═══ SOURCE FILES ═══ -->
+  <ItemGroup>
+    <ClCompile Include="Core\DllMain.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Initializer.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Config.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Hooks\HookManager.cpp">
+      <Filter>Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Hooks\CurlHook.cpp">
+      <Filter>Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Hooks\ExitHook.cpp">
+      <Filter>Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\UriParser.cpp">
+      <Filter>Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\HttpServer.cpp">
+      <Filter>Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Network\WebSocketServer.cpp">
+      <Filter>Network</Filter>
+    </ClCompile>
+    <ClCompile Include="HTTP\HttpRequest.cpp">
+      <Filter>HTTP</Filter>
+    </ClCompile>
+    <ClCompile Include="HTTP\HttpResponse.cpp">
+      <Filter>HTTP</Filter>
+    </ClCompile>
+    <ClCompile Include="HTTP\Router.cpp">
+      <Filter>HTTP</Filter>
+    </ClCompile>
+    <ClCompile Include="Routing\Routes.cpp">
+      <Filter>Routing</Filter>
+    </ClCompile>
+    <ClCompile Include="Routing\McpRoutes.cpp">
+      <Filter>Routing</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\AccountState.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\FriendStore.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\PrivacyStore.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\ProfileStore.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\VersionService.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\ItemShopService.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\ContentService.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\TimelineService.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\TheaterService.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\CloudStorageService.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Backend\MatchmakerServer.cpp">
+      <Filter>Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="XMPP\XmppServer.cpp">
+      <Filter>XMPP</Filter>
+    </ClCompile>
+    <ClCompile Include="Assets\AssetManager.cpp">
+      <Filter>Assets</Filter>
+    </ClCompile>
+    <ClCompile Include="Assets\EmbeddedAssets.cpp">
+      <Filter>Assets</Filter>
+    </ClCompile>
+    <ClCompile Include="Utilities\StringUtils.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="Utilities\UuidGenerator.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="Utilities\Base64.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="Utilities\HashUtils.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\pugixml\pugixml.cpp">
+      <Filter>vendor\pugixml</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Log.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <!-- ═══ HEADER FILES ═══ -->
+  <ItemGroup>
+    <ClInclude Include="Core\Initializer.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Config.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Hooks\HookManager.h">
+      <Filter>Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Hooks\CurlHook.h">
+      <Filter>Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Hooks\ExitHook.h">
+      <Filter>Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\UriParser.h">
+      <Filter>Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\HttpServer.h">
+      <Filter>Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Network\WebSocketServer.h">
+      <Filter>Network</Filter>
+    </ClInclude>
+    <ClInclude Include="HTTP\HttpRequest.h">
+      <Filter>HTTP</Filter>
+    </ClInclude>
+    <ClInclude Include="HTTP\HttpResponse.h">
+      <Filter>HTTP</Filter>
+    </ClInclude>
+    <ClInclude Include="HTTP\Router.h">
+      <Filter>HTTP</Filter>
+    </ClInclude>
+    <ClInclude Include="Routing\Routes.h">
+      <Filter>Routing</Filter>
+    </ClInclude>
+    <ClInclude Include="Routing\McpRoutes.h">
+      <Filter>Routing</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\AccountState.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\FriendStore.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\PrivacyStore.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\ProfileStore.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\VersionService.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\ItemShopService.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\ContentService.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\TimelineService.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\TheaterService.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Backend\CloudStorageService.h">
+      <Filter>Backend</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\AssetManager.h">
+      <Filter>Assets</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\EmbeddedAssets.h">
+      <Filter>Assets</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\StringUtils.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\UuidGenerator.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\Base64.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\HashUtils.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities\JsonUtils.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\cURL\curl.h">
+      <Filter>vendor\cURL</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\cURL\curlhooks.h">
+      <Filter>vendor\cURL</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\cURL\curlver.h">
+      <Filter>vendor\cURL</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\cURL\system.h">
+      <Filter>vendor\cURL</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\MinHook\MinHook.h">
+      <Filter>vendor\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\nlohmann\json.hpp">
+      <Filter>vendor\nlohmann</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\pugixml\pugixml.hpp">
+      <Filter>vendor\pugixml</Filter>
+    </ClInclude>
+    <ClInclude Include="vendor\pugixml\pugiconfig.hpp">
+      <Filter>vendor\pugixml</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Log.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

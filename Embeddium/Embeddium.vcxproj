@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ProjectGuid>
+    <Keyword>DynamicLibrary</Keyword>
+    <RootNamespace>Embeddium</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <!-- ═══════════════════════════════════════════════
+       All dependencies are vendored in vendor/:
+         Boost (Asio + Beast): vendor/boost
+         MinHook:              vendor/MinHook
+         nlohmann/json:        vendor/nlohmann
+         pugixml:              vendor/pugixml
+         cURL (import header): vendor/cURL
+       No external tools (vcpkg, BOOST_ROOT, etc.) required.
+       ═══════════════════════════════════════════════ -->
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)bin\Debug\</OutDir>
+    <IntDir>$(SolutionDir)obj\Debug\$(ProjectName)\</IntDir>
+    <TargetName>Embeddium</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)bin\Release\</OutDir>
+    <IntDir>$(SolutionDir)obj\Release\$(ProjectName)\</IntDir>
+    <TargetName>Embeddium</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;EMBEDDIUM_DLL;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)vendor;$(ProjectDir)vendor\boost;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>$(ProjectDir)vendor\MinHook\minhook.x64.lib;Bcrypt.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;EMBEDDIUM_DLL;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)vendor;$(ProjectDir)vendor\boost;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <AdditionalDependencies>$(ProjectDir)vendor\MinHook\minhook.x64.lib;Bcrypt.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- ═══ SOURCE FILES ═══ -->
+  <ItemGroup>
+    <!-- Core -->
+    <ClCompile Include="Core\DllMain.cpp" />
+    <ClCompile Include="Core\Initializer.cpp" />
+    <ClCompile Include="Core\Config.cpp" />
+    <ClCompile Include="Core\Log.cpp" />
+
+    <!-- Hooks -->
+    <ClCompile Include="Hooks\HookManager.cpp" />
+    <ClCompile Include="Hooks\CurlHook.cpp" />
+    <ClCompile Include="Hooks\ExitHook.cpp" />
+
+    <!-- Network -->
+    <ClCompile Include="Network\UriParser.cpp" />
+    <ClCompile Include="Network\HttpServer.cpp" />
+    <ClCompile Include="Network\WebSocketServer.cpp" />
+
+    <!-- HTTP -->
+    <ClCompile Include="HTTP\HttpRequest.cpp" />
+    <ClCompile Include="HTTP\HttpResponse.cpp" />
+    <ClCompile Include="HTTP\Router.cpp" />
+
+    <!-- Routing -->
+    <ClCompile Include="Routing\Routes.cpp" />
+    <ClCompile Include="Routing\McpRoutes.cpp" />
+
+    <!-- Backend -->
+    <ClCompile Include="Backend\AccountState.cpp" />
+    <ClCompile Include="Backend\FriendStore.cpp" />
+    <ClCompile Include="Backend\PrivacyStore.cpp" />
+    <ClCompile Include="Backend\ProfileStore.cpp" />
+    <ClCompile Include="Backend\VersionService.cpp" />
+    <ClCompile Include="Backend\ItemShopService.cpp" />
+    <ClCompile Include="Backend\ContentService.cpp" />
+    <ClCompile Include="Backend\TimelineService.cpp" />
+    <ClCompile Include="Backend\TheaterService.cpp" />
+    <ClCompile Include="Backend\CloudStorageService.cpp" />
+    <ClCompile Include="Backend\MatchmakerServer.cpp" />
+
+    <!-- XMPP -->
+    <ClCompile Include="XMPP\XmppServer.cpp" />
+
+    <!-- Assets -->
+    <ClCompile Include="Assets\AssetManager.cpp" />
+    <ClCompile Include="Assets\EmbeddedAssets.cpp" />
+
+    <!-- Utilities -->
+    <ClCompile Include="Utilities\StringUtils.cpp" />
+    <ClCompile Include="Utilities\UuidGenerator.cpp" />
+    <ClCompile Include="Utilities\Base64.cpp" />
+    <ClCompile Include="Utilities\HashUtils.cpp" />
+
+    <!-- vendor/pugixml -->
+    <ClCompile Include="vendor\pugixml\pugixml.cpp" />
+  </ItemGroup>
+
+  <!-- ═══ HEADER FILES ═══ -->
+  <ItemGroup>
+    <ClInclude Include="Core\Initializer.h" />
+    <ClInclude Include="Core\Config.h" />
+    <ClInclude Include="Core\Log.h" />
+    <ClInclude Include="Hooks\HookManager.h" />
+    <ClInclude Include="Hooks\CurlHook.h" />
+    <ClInclude Include="Hooks\ExitHook.h" />
+    <ClInclude Include="Network\UriParser.h" />
+    <ClInclude Include="Network\HttpServer.h" />
+    <ClInclude Include="Network\WebSocketServer.h" />
+    <ClInclude Include="HTTP\HttpRequest.h" />
+    <ClInclude Include="HTTP\HttpResponse.h" />
+    <ClInclude Include="HTTP\Router.h" />
+    <ClInclude Include="Routing\Routes.h" />
+    <ClInclude Include="Routing\McpRoutes.h" />
+    <ClInclude Include="Backend\AccountState.h" />
+    <ClInclude Include="Backend\FriendStore.h" />
+    <ClInclude Include="Backend\PrivacyStore.h" />
+    <ClInclude Include="Backend\ProfileStore.h" />
+    <ClInclude Include="Backend\VersionService.h" />
+    <ClInclude Include="Backend\ItemShopService.h" />
+    <ClInclude Include="Backend\ContentService.h" />
+    <ClInclude Include="Backend\TimelineService.h" />
+    <ClInclude Include="Backend\TheaterService.h" />
+    <ClInclude Include="Backend\CloudStorageService.h" />
+    <ClInclude Include="Assets\AssetManager.h" />
+    <ClInclude Include="Assets\EmbeddedAssets.h" />
+    <ClInclude Include="Utilities\StringUtils.h" />
+    <ClInclude Include="Utilities\UuidGenerator.h" />
+    <ClInclude Include="Utilities\Base64.h" />
+    <ClInclude Include="Utilities\HashUtils.h" />
+    <ClInclude Include="Utilities\JsonUtils.h" />
+
+    <!-- vendor headers (shown in Solution Explorer, not compiled) -->
+    <ClInclude Include="vendor\cURL\curl.h" />
+    <ClInclude Include="vendor\cURL\curlhooks.h" />
+    <ClInclude Include="vendor\cURL\curlver.h" />
+    <ClInclude Include="vendor\cURL\system.h" />
+    <ClInclude Include="vendor\MinHook\MinHook.h" />
+    <ClInclude Include="vendor\nlohmann\json.hpp" />
+    <ClInclude Include="vendor\pugixml\pugixml.hpp" />
+    <ClInclude Include="vendor\pugixml\pugiconfig.hpp" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
